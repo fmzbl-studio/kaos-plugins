@@ -1,0 +1,8 @@
+failure 1
+failure 1
+failure 2
+alert queued
+already open
+healthy
+recovery queued
+healthy

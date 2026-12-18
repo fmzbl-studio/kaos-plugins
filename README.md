@@ -8,6 +8,12 @@ Small Scheme programs for the [Kaos](https://github.com/fmzbl-studio/kaos) Plugi
 | [Task list](task-list/) | Extract open Markdown checklist items | Bundled |
 | [Number lines](number-lines/) | Number a stream from one | Bundled |
 | [Credit budget](credit-budget/) | Gate queued work using remaining credit | Opt-in |
+| [Route Lab](route-lab/) | Search up to 720 delivery orders for a shortest round trip | Opt-in |
+| [Cell Studio](cell-studio/) | Grow images from any of 256 cellular automaton rules | Opt-in |
+| [Incident Desk](incident-desk/) | Deduplicate alerts and draft investigations with Abraxas | Opt-in |
+| [Invoice review](invoice-review/) | Queue one accounting request per invoice reference | Opt-in |
+| [Work requests](work-requests/) | Draft a Kaos run for human review | Opt-in |
+| [Shift report](shift-report/) | Accumulate completed jobs and schedule reports | Opt-in |
 
 Open Plugins in Kaos or run these commands from the repository root.
 
