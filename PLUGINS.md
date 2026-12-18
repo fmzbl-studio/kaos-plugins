@@ -10,6 +10,10 @@ capabilities, and lets you disable, remove or restore plugins.
 
 ## Try the included plugins
 
+Open **Explore examples** to preview any of seven optional plugins offline.
+Try Route Lab with depot A1 and stops J1A9J9, or Cell Studio with rule 90
+and 8 generations. Select **Install** to add the example to this project.
+
 These commands run locally without a model or account.
 
 ```sh

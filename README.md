@@ -15,7 +15,7 @@ Small Scheme programs for the [Kaos](https://github.com/fmzbl-studio/kaos) Plugi
 | [Work requests](work-requests/) | Draft a Kaos run for human review | Opt-in |
 | [Shift report](shift-report/) | Accumulate completed jobs and schedule reports | Opt-in |
 
-Open Plugins in Kaos or run these commands from the repository root.
+Open **Plugins → Explore examples** in Kaos to review the seven opt-in examples offline. You can also run these commands from the repository root.
 
 ```sh
 kaos plugin list
