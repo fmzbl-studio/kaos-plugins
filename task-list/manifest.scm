@@ -1,6 +1,5 @@
 ; Extract open tasks from a Markdown checklist.
 (plugin "task-list"
-  (api 1)
   (hook run (line)
     (if (and (>= (string-length line) 6)
              (or (string=? (substring line 0 6) "- [ ] ")

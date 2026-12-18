@@ -1,5 +1,7 @@
 # Kaos plugins
 
+Browse the [plugin catalog](https://github.com/fmzbl-studio/kaos-plugins) for source files and test fixtures.
+
 Open **Activity → Plugins** or search for **Plugins** in the command palette.
 Choose a plugin, select a hook, enter arguments and run it. For a single
 argument you can paste several lines and run the hook once per line.
@@ -23,6 +25,29 @@ The first filter prints `Investigate: disk full`. The second extracts
 sends a custom event to every enabled subscriber in installation-name order.
 The log plugin prints `kaos build passed`. Your build script supplies the event.
 
+## One expression is a plugin
+
+```scheme
+(plugin "shout" (hook run (text) (-> text string-upcase)))
+```
+
+The source is the execution plan. A hook takes values and returns a value.
+The host chooses when to run it and where its result goes. Only declare
+capabilities for host operations the program actually uses.
+
+As in Rebis, `->` passes each result forward. In a Scheme hook each
+stage is a unary procedure. For example, the number-lines plugin routes
+one line through the record, converts its zero-based ID to a line number
+and renders it. The append happens once.
+
+```scheme
+(plugin "number-lines"
+  (capability record-write)
+  (hook run (line)
+    (define (one-based n) (+ n 1))
+    (string-append (-> line kaos/append one-based number->string) " " line)))
+```
+
 ## Write a plugin
 
 ```sh
@@ -33,7 +58,6 @@ Edit `greet.scm` to contain this single Scheme form.
 
 ```scheme
 (plugin "greet"
-  (api 1)
   (hook run (name) (string-append "Hello, " name))
   (hook on-build (project result)
     (if (string=? result "failed") (string-append "Review " project) "OK")))
@@ -63,13 +87,13 @@ restores removed bundled plugins and enables disabled bundled plugins.
 
 Use ASCII letters, digits, underscores and hyphens for names. Begin with
 a letter or digit. Each manifest declares at least one unique hook with
-distinct parameters and one or more body expressions. Older manifests
-without an API clause use version 1. Each hook returns its final value.
+distinct parameters and one or more body expressions. Version 1 is the default.
+Use `(api 1)` to declare it explicitly. Each hook returns its final value.
 
 Kaos targets a portable subset of [R7RS-small](https://standards.scheme.org/official/r7rs.pdf).
 Use integers, strings, booleans, symbols, lists and immutable vectors at
 the boundary. Use `if`, `cond`, `begin`, `and`, `or`, `let`, `lambda`,
-local definitions and quotation. See `procedures.txt` for the primitive
+local definitions and quotation. See [procedures.txt](procedures.txt) for the primitive
 list. The base library also provides unary `map`, `filter` and `vector->list`.
 Avoid implementation-specific modules. The host passes text as data,
 including text that resembles source code. Strings print literally and

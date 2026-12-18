@@ -20,4 +20,4 @@ kaos plugin try credit-budget/manifest.scm gate-charge example 200
 
 Set KAOS to an absolute executable path to test a local build. Tests use a disposable Pleroma. To customize a bundled plugin, copy its manifest, change the declared name, run `kaos plugin check FILE` and install with `kaos plugin install FILE`. No compiler or package manager is required for plugin authors.
 
-[API and author guide](PLUGINS.md) · [Primitive procedures](procedures.txt) · [GPL v3 or later](LICENSE)
+[API and author guide](PLUGINS.md) · [Scheme base library](base.scm) · [Primitive procedures](procedures.txt) · [GPL v3 or later](LICENSE)

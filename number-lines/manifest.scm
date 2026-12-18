@@ -1,6 +1,5 @@
 (plugin "number-lines"
-  (api 1)
   (capability record-write)
   (hook run (line)
-    (let ((index (kaos/append line)))
-      (string-append (number->string (+ index 1)) " " line))))
+    (define (one-based n) (+ n 1))
+    (string-append (-> line kaos/append one-based number->string) " " line)))

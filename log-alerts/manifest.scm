@@ -1,6 +1,5 @@
 ; Pipe a log through this plugin. Return #f to drop a line.
 (plugin "log-alerts"
-  (api 1)
   (hook run (line)
     (if (and (>= (string-length line) 6)
              (string=? (substring line 0 6) "ERROR "))
