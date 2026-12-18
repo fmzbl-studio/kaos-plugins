@@ -1,0 +1,6 @@
+Worker 1 | 600 ms
+  checkout
+  render
+Worker 2 | 500 ms
+  parse file
+  auth

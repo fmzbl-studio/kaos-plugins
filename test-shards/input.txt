@@ -1,0 +1,4 @@
+300 parse file
+200 auth
+500 checkout
+100 render

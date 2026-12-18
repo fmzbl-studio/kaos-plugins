@@ -1,5 +1,6 @@
 # Kaos plugins
 
+Start with the [hands-on workshop](PLUGIN_WORKSHOP.md) to build a configurable Git title checker.
 Browse the [plugin catalog](https://github.com/fmzbl-studio/kaos-plugins) for source files and test fixtures.
 
 Open **Activity → Plugins** or search for **Plugins** in the command palette.
@@ -10,7 +11,7 @@ capabilities, and lets you disable, remove or restore plugins.
 
 ## Try the included plugins
 
-Open **Explore examples** to preview any of seven optional plugins offline.
+Open **Explore examples** to preview any of eleven optional plugins offline.
 Try Route Lab with depot A1 and stops J1A9J9, or Cell Studio with rule 90
 and 8 generations. Select **Install** to add the example to this project.
 
@@ -54,28 +55,54 @@ and renders it. The append happens once.
 
 ## Write a plugin
 
-```sh
-kaos plugin new greet
-```
-
-Edit `greet.scm` to contain this single Scheme form.
+Run `kaos plugin new commit-check` in a working directory. Replace the contents
+of `commit-check.scm` with this form. The [workshop](PLUGIN_WORKSHOP.md)
+explains the Scheme, the form, settings, tests and optional Git integration.
 
 ```scheme
-(plugin "greet"
-  (hook run (name) (string-append "Hello, " name))
-  (hook on-build (project result)
-    (if (string=? result "failed") (string-append "Review " project) "OK")))
+(plugin "commit-check"
+  (setting prefix "")
+  (setting limit "72")
+  (page "Check a commit title" check)
+  (tool check "Check one Git title against the project rules. Returns OK or a reason.")
+  (hook check (title)
+    (define (contains? ch i)
+      (and (< i (string-length title))
+           (or (string=? (substring title i (+ i 1)) ch)
+               (contains? ch (+ i 1)))))
+    (let ((prefix (kaos/setting "prefix"))
+          (limit (string->number (kaos/setting "limit")))
+          (size (string-length title)))
+      (cond
+        ((not (and (integer? limit) (> limit 0))) "Set a positive integer limit")
+        ((>= (string-length prefix) limit) "Shorten the prefix or raise the limit")
+        ((= size 0) "Write a title")
+        ((or (contains? "\n" 0) (contains? "\r" 0) (contains? "\t" 0))
+         "Use one line without tabs")
+        ((or (string=? (substring title 0 1) " ")
+             (string=? (substring title (- size 1) size) " "))
+         "Remove spaces at the edges")
+        ((> size limit)
+         (string-append "Over limit by " (number->string (- size limit))))
+        ((or (< size (string-length prefix))
+             (not (string=? (substring title 0 (string-length prefix)) prefix)))
+         (string-append "Start with " prefix))
+        ((string=? title prefix) "Add a summary after the prefix")
+        (else "OK")))))
 ```
 
 ```sh
-kaos plugin check greet.scm
-kaos plugin try greet.scm run Ada
-kaos plugin install greet.scm
-kaos plugin run greet run Ada
-kaos plugin disable greet
-kaos plugin enable greet
-kaos plugin remove greet
+kaos plugin check commit-check.scm
+kaos plugin try commit-check.scm check 'Fix login'
+kaos plugin install commit-check.scm
+kaos plugin set commit-check prefix APP-
+kaos plugin run commit-check check 'Fix login'
+kaos plugin run commit-check check 'APP-42 Fix login'
 ```
+
+The trial accepts the first title. The installed copy asks for the configured
+prefix and accepts the revised title. To return to the defaults, run
+`kaos plugin reset commit-check`.
 
 The source file is the package. Check and install compile the hooks.
 Use try for behavioral checks. Install refuses to overwrite an existing

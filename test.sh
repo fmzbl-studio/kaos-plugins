@@ -54,4 +54,25 @@ for name in invoice-review work-requests shift-report; do
     grep -F '"status":"pending"' "$project/actions" >/dev/null
     grep -F -f "$name/expected.txt" "$project/actions" >/dev/null
 done
+for name in change-impact test-shards case-reducer commit-check; do
+    plugin check "$name/manifest.scm"
+    plugin install "$name/manifest.scm"
+done
+plugin run change-impact trace core "$(cat change-impact/input.txt)" | diff -u change-impact/expected.txt -
+plugin run test-shards plan 2 "$(cat test-shards/input.txt)" | diff -u test-shards/expected.txt -
+plugin set commit-check prefix APP-
+plugin set commit-check limit 20
+plugin pipe commit-check check <commit-check/input.txt | diff -u commit-check/expected.txt -
+step=$(plugin run case-reducer start "$(cat case-reducer/input.txt)")
+trials=0
+while [ "$step" != done ]; do
+    trials=$((trials + 1))
+    test "$trials" -le 50
+    case "$(plugin run case-reducer candidate)" in
+        *OPEN*CLOSE*) verdict=fail ;;
+        *) verdict=pass ;;
+    esac
+    step=$(plugin run case-reducer verdict "$step" "$verdict")
+done
+test "$(plugin run case-reducer best)" = "$(cat case-reducer/expected.txt)"
 echo "Catalog checks passed"

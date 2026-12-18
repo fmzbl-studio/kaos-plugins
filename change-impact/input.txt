@@ -1,0 +1,6 @@
+api core
+web api
+core web
+cli core
+web cli
+api core

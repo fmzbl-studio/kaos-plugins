@@ -1,0 +1,6 @@
+noise
+OPEN
+noise
+noise
+CLOSE
+noise

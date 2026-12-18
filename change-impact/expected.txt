@@ -1,0 +1,4 @@
+core
+core -> api
+core -> cli
+core -> api -> web

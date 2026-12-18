@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+title=$(sed -n '1p' "$1")
+answer=$("${KAOS:-kaos}" plugin run commit-check check "$title")
+if [ "$answer" != OK ]; then
+    printf '%s\n' "$answer" >&2
+    exit 1
+fi
