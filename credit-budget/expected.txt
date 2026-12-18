@@ -1,0 +1,4 @@
+deny
+plan
+plan
+allow
